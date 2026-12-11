@@ -5,14 +5,14 @@
   var KEY = 'lotto-prize-calc-v1';
   var THEME_KEY = 'lotto-prize-theme';
 
-  // 기본값: 인수인계 문서의 기본 1등 280억, 1등 10게임, 2등 70게임, 3등 3000게임
+  // 기본값: 1등 300억, 1등 10게임, 2등 70게임, 3등 3000게임
   // 4등 전체 게임 수 1은 예시용 자리표시값이며 공식 발표 수치가 아니다.
   var DEFAULTS = {
-    firstEok: 280,
+    firstEok: 300,
     ov2: false,
-    tot2Eok: 46.67,
+    tot2Eok: 50,
     ov3: false,
-    tot3Eok: 46.67,
+    tot3Eok: 50,
     g: { 1: 10, 2: 70, 3: 3000 }
   };
 
