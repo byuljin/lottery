@@ -270,14 +270,6 @@
     );
   }
 
-  function renderSummary(sc) {
-    var a = sc.totals.all;
-    el('summary').innerHTML =
-      '<div class="stat"><small>전체 지급 (세전)</small><b>' + short(a.gross) + '</b></div>' +
-      '<div class="stat"><small>전체 세금</small><b>' + short(a.tax) + '</b></div>' +
-      '<div class="stat hi"><small>전체 지급 (세후)</small><b>' + short(a.net) + '</b></div>';
-  }
-
   function renderChart(sc) {
     var names = { 1: '1등', 2: '2등', 3: '3등', 4: '4등' };
     var html = '';
@@ -336,7 +328,6 @@
     [1, 2, 3].forEach(function (r) {
       el('out-' + r).innerHTML = cardHTML(r, sc[r]);
     });
-    renderSummary(sc);
     renderChart(sc);
     renderTables(sc);
     save();
@@ -347,7 +338,7 @@
   function currentTheme() {
     var t = document.documentElement.getAttribute('data-theme');
     if (t) return t;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   }
 
   function applyTheme(t) {

@@ -168,7 +168,7 @@
   function currentTheme() {
     var t = document.documentElement.getAttribute('data-theme');
     if (t) return t;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   }
 
   function applyTheme(t) {
