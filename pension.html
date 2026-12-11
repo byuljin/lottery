@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연금복권720+ 당첨금 계산기</title>
+  <meta name="claude:search" content="연금복권720+ 당첨금 계산기다. 등수별 개수를 입력하면 1등 월 700만 원 연금식 당첨금의 22% 원천징수 후 월 실수령액과 총액을 보여 준다. 1등과 5등이 섞인 조합도 계산한다. 연금복권 계산 도구.">
+  <meta name="description" content="연금복권720+ 등수별 당첨금과 원천징수 후 실수령액을 계산합니다.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #f5f7f5; --card: #ffffff; --line: #dce5df; --ink: #20352d; --muted: #65746d;
+      --accent: #247b55; --err: #b3261e; --input: #ffffff; --shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    [data-theme="dark"] {
+      --bg: #101713; --card: #17221c; --line: #2b3a32; --ink: #e6efe9; --muted: #9bb0a4;
+      --accent: #5fbf8f; --err: #ff8a80; --input: #0f1712; --shadow: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #101713; --card: #17221c; --line: #2b3a32; --ink: #e6efe9; --muted: #9bb0a4;
+        --accent: #5fbf8f; --err: #ff8a80; --input: #0f1712; --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 16px 16px 48px; }
+    h1 { font-size: clamp(22px, 4vw, 30px); margin: 4px 0 6px; }
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    p { margin: 6px 0; color: var(--muted); }
+    small, .muted { color: var(--muted); font-size: 13px; }
+    small.block { display: block; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 16px; box-shadow: var(--shadow); }
+    .in-row { display: grid; grid-template-columns: 1fr 140px; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .in-row:last-child { border-bottom: none; }
+    .in-field input { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); background: var(--input); text-align: right; }
+    .in-field input.invalid { border-color: var(--err); }
+    .err { color: var(--err); font-size: 13px; margin: 4px 0 0; }
+    .err:empty { display: none; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    @media (min-width: 620px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    .big { font-size: clamp(22px, 4vw, 30px); font-weight: 800; color: var(--accent); margin: 6px 0 2px; overflow-wrap: anywhere; }
+    .line { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0; font-size: 14px; }
+    .line b { font-weight: 600; text-align: right; }
+    .sub { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+    .stat { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+    .stat b { display: block; font-size: 17px; overflow-wrap: anywhere; }
+    .stat.hi b { color: var(--accent); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    a.back { color: var(--accent); text-decoration: none; font-size: 14px; }
+    button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 9px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+    footer { font-size: 13px; line-height: 1.75; color: var(--muted); margin-top: 24px; }
+    footer ul { padding-left: 18px; margin: 6px 0; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* 숫자 입력칸 위아래 버튼 */
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .num-wrap { position: relative; width: 100%; }
+    .num-wrap input[type="number"] { padding-right: 40px; }
+    .spin { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 30px; display: flex; flex-direction: column; gap: 2px; }
+    .spin button { flex: 1; padding: 0; min-height: 0; line-height: 1; font-size: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; }
+    .spin button:active { background: var(--line); }
+    .num-wrap input:disabled ~ .spin button { opacity: .35; pointer-events: none; }
+    /* 세금 규칙 · 계산 과정 */
+    .rule-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+    .rule-table th, .rule-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .rule-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .rule-table td:nth-child(2) { white-space: nowrap; }
+    .tax-detail { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+    .tax-detail summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 14px; }
+    .steps { list-style: none; padding: 0; margin: 10px 0 6px; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .steps li:last-child { border-bottom: none; }
+    .steps li > div { min-width: 0; }
+    .steps b { display: block; font-weight: 700; overflow-wrap: anywhere; }
+    .step-no { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="nav">
+    <a class="back" href="index.html">← 복권 선택으로</a>
+    <div class="actions" style="display:flex;gap:8px">
+      <button type="button" id="reset">개수 초기화</button>
+      <button type="button" id="theme">다크모드 전환</button>
+    </div>
+  </div>
+
+  <h1>연금복권720+ 당첨금 계산기</h1>
+  <p>등수별로 당첨 개수를 입력하세요. 1등 1개와 5등 4개처럼 여러 등수가 섞여도 한 번에 계산합니다.</p>
+
+  <section aria-labelledby="in-title">
+    <h2 id="in-title">등수별 당첨 개수</h2>
+    <div id="inputs"></div>
+  </section>
+
+
+  <section aria-labelledby="rule-title">
+    <h2 id="rule-title">세금 규칙</h2>
+    <p class="muted">지급 방식에 따라 세금 규칙이 다릅니다.</p>
+    <div class="table-wrap">
+      <table class="rule-table">
+        <thead><tr><th>지급 방식</th><th>세율</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>연금식 (1등 · 2등 · 보너스)</td><td>매번 22%</td><td>지급 때마다 소득세 20% + 지방소득세 2%를 뗍니다.</td></tr>
+          <tr><td>일시금 (3등 ~ 7등)</td><td>200만 원 이하 비과세</td><td>모두 200만 원 이하라서 세금이 없습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="result-title">
+    <h2 id="result-title">계산 결과</h2>
+    <div id="result"></div>
+  </section>
+
+  <section aria-labelledby="bd-title">
+    <h2 id="bd-title">등수별 상세</h2>
+    <div class="table-wrap" id="breakdown"></div>
+  </section>
+
+  <footer>
+    <p class="muted">이 계산기는 예상치를 보여 주며, 실제 지급액은 동행복권 안내를 확인하세요.</p>
+    <ul>
+      <li>1등은 월 700만 원을 20년간 240회에 나눠 지급하고, 2등과 보너스는 월 100만 원을 10년간 120회에 나눠 지급합니다.</li>
+      <li>연금식 당첨금은 지급 때마다 22%(소득세 20%, 지방소득세 2%)를 원천징수합니다.</li>
+      <li>3등 이하 일시금은 200만 원 이하라서 세금이 없습니다.</li>
+      <li>세트 구매에 따른 추가 혜택은 아직 반영하지 않았습니다.</li>
+      <li>이 페이지는 공식 자료와 자동으로 연동되지 않습니다.</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="stepper.js"></script>
+<script src="pension-calc.js"></script>
+<script src="pension-app.js"></script>
+</body>
+</html>

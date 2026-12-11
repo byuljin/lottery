@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>복권 당첨금 계산기</title>
+  <meta name="claude:search" content="로또 6/45와 연금복권720+ 당첨금 계산기를 고르는 첫 화면이다. 복권을 선택하면 해당 계산기로 이동한다. 세금과 실수령액을 예상 계산하는 복권 계산 도구다.">
+  <meta name="description" content="로또 6/45와 연금복권720+ 당첨금 계산기를 한곳에서 고를 수 있습니다.">
+  <link rel="icon" href="data:,">
+  <style>
+    :root { --bg: #f5f7f5; --card: #ffffff; --line: #dce5df; --ink: #20352d; --muted: #65746d; --accent: #247b55; --shadow: 0 1px 2px rgba(0,0,0,.04); }
+    [data-theme="dark"] { --bg: #101713; --card: #17221c; --line: #2b3a32; --ink: #e6efe9; --muted: #9bb0a4; --accent: #5fbf8f; --shadow: none; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #101713; --card: #17221c; --line: #2b3a32; --ink: #e6efe9; --muted: #9bb0a4; --accent: #5fbf8f; --shadow: none; }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Malgun Gothic", sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { font-size: clamp(24px, 4vw, 32px); margin: 6px 0 8px; }
+    p { margin: 6px 0; color: var(--muted); }
+    small { color: var(--muted); }
+    .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 9px 14px; cursor: pointer; font: inherit; font-size: 14px; }
+    .choices { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+    @media (min-width: 640px) { .choices { grid-template-columns: 1fr 1fr; } }
+    a.card {
+      display: block; background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+    }
+    a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
+    a.card h2 { margin: 6px 0 8px; font-size: 22px; }
+    a.card .tag { display: inline-block; color: var(--accent); font-weight: 700; font-size: 13px; }
+    a.card .go { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 700; }
+    footer { font-size: 13px; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div>
+      <small>LOTTERY CALCULATOR</small>
+      <h1>어떤 복권을 계산할까요?</h1>
+      <p>계산할 복권을 고르면 해당 계산기 화면으로 이동합니다.</p>
+    </div>
+    <button type="button" id="theme">다크모드 전환</button>
+  </div>
+
+  <div class="choices">
+    <a class="card" href="lotto.html">
+      <span class="tag">LOTTO 6/45</span>
+      <h2>로또 6/45 당첨금 계산기</h2>
+      <p>1등 전체 당첨금과 등수별 게임 수로 세금과 실수령액을 계산합니다. 2·3등 배분과 게임 수별 비교표를 제공합니다.</p>
+      <span class="go">로또 계산기 열기 →</span>
+    </a>
+    <a class="card" href="pension.html">
+      <span class="tag">연금복권720+</span>
+      <h2>연금복권720+ 당첨금 계산기</h2>
+      <p>1등 월 700만 원 × 20년 등 연금식 당첨금의 22% 원천징수 후 월 실수령액과 총액을 계산합니다.</p>
+      <span class="go">연금복권 계산기 열기 →</span>
+    </a>
+  </div>
+
+  <footer>
+    <p>예상 계산 도구이며 실제 지급액과 다를 수 있습니다. 공식 안내를 함께 확인하세요.</p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var KEY = 'lotto-prize-theme';
+    var btn = document.getElementById('theme');
+    function current() {
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function apply(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      btn.textContent = t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) { saved = null; }
+    apply(saved === 'dark' || saved === 'light' ? saved : current());
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) { /* 무시 */ }
+    });
+  })();
+</script>
+</body>
+</html>
